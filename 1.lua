@@ -7,13 +7,13 @@ local UXOfficialLoginModule = (function()
 -- Standalone Murshid login/key module for the supplied PUBG/SLua runtime.
 -- require("MurshidLogin") returns its API; Start() opens key UI.
 local existing=_G.REALGOATLogin
-if existing and existing.Version=="REALGOATLogin.Murshid.1" and not existing.Stopped then return existing end
+if existing and existing.Version=="VIP MODLogin.Murshid.1" and not existing.Stopped then return existing end
 if existing and existing.Stop then pcall(existing.Stop) end
 if _G.LunarLoginRuntime and _G.LunarLoginRuntime.DestroyUI then pcall(_G.LunarLoginRuntime.DestroyUI) end
 _G.LunarLoginRuntime=nil
-local API={Version="REALGOATLogin.Murshid.1",Started=false,Stopped=false,PendingTimer=false,Subscribers={},Errors=0}
+local API={Version="VIP MODLogin.Murshid.1",Started=false,Stopped=false,PendingTimer=false,Subscribers={},Errors=0}
 _G.UXOfficialLogin=API
-local loginStorageFilename = "REALGOAT_UMG_ESP_settings.lua"
+local loginStorageFilename = "VIP MOD_UMG_ESP_settings.lua"
 local function loginStoragePaths()
     local paths = {
         "//storage/emulated/0/Android/data/com.tencent.ig/files/UE4Game/ShadowTrackerExtra/ShadowTrackerExtra/Saved/SaveGames/"..loginStorageFilename,
@@ -188,7 +188,7 @@ local UXOfficialLicenseCore = (function()
 
     local CreateLocalExpiry = function(cfg)
         local E = {}
-        local expiredText = 'Mod expired. DM @REALGOAT for renewal.'
+        local expiredText = 'Mod expired. DM @VIP MOD for renewal.'
         local tamperText  = "Don't be over smart"
         local blockedMessage, blockedPhase
         local function finite(n) return type(n) == 'number' and n == n and n ~= math.huge and n ~= -math.huge end
@@ -740,14 +740,14 @@ end)()
             panel(10,10,W-20,65,16,gold,4,24,1)
             panel(13,13,W-26,59,14,header,5,32,1)
             if welcome then
-                d.Title=text("Welcome to @REALGOAT Lua mod",24,22,W-48,42,19,white,7,true,true)
+                d.Title=text("Welcome to @VIP MOD Lua mod",24,22,W-48,42,19,white,7,true,true)
                 local pw=math.min(340,W-72);local px=(W-pw)/2
                 panel(px,99,pw,51,12,gold,4,16)
                 panel(px+3,102,pw-6,45,10,{{4,19,42},{13,68,132},{4,28,64}},5,20)
                 d.Detail=text("Kill limit 8-10",px+16,109,pw-32,34,23,white,7,true,true)
                 d.Hint=text("Play smart and avoid report",30,165,W-60,32,17,forest,7,true,true)
             else
-                d.Title=text("REALGOAT",22,15,W-44,31,24,white,7,true,true)
+                d.Title=text("VIP MOD",22,15,W-44,31,24,white,7,true,true)
                 text("LOGIN",22,45,W-44,21,12,white,7,true,true)
                 line(W/2-118,56,W/2-47,56,1,color(224,242,255),7)
                 line(W/2+47,56,W/2+118,56,1,color(224,242,255),7)
@@ -858,14 +858,14 @@ end)()
         -- Identity is pinned independently of the feature-settings location.
         -- All IO is bounded and happens at startup/login, or a delayed save retry.
         local paths=loginStoragePaths()
-        for i,path in ipairs(paths) do paths[i]=path:gsub("REALGOAT_UMG_ESP_settings.lua$","REALGOAT_LOGIN_MURSHID_V7_settings.lua") end
+        for i,path in ipairs(paths) do paths[i]=path:gsub("VIP MOD_UMG_ESP_settings.lua$","VIP MOD_LOGIN_MURSHID_V7_settings.lua") end
         local function loginPath(featurePath)
             if type(featurePath)~="string" then return nil end
             local prefix=featurePath:match("^(.*[/\\])[^/\\]+$")
-            return (prefix or "").."REALGOAT_LOGIN_MURSHID_V7_settings.lua"
+            return (prefix or "").."VIP MOD_LOGIN_MURSHID_V7_settings.lua"
         end
         local function identityPath(path)
-            return path:gsub("REALGOAT_LOGIN_MURSHID_V7_settings%.lua$","REALGOAT_DEVICE_MURSHID_V1_settings.lua")
+            return path:gsub("VIP MOD_LOGIN_MURSHID_V7_settings%.lua$","VIP MOD_DEVICE_MURSHID_V1_settings.lua")
         end
         local function digest(key,seed)
             return UXOfficialLicenseCore.Primitives.md5("LUNAR-DEVICE-1\0"..L.Scope.."\0"..key.."\0"..seed)
@@ -1034,7 +1034,7 @@ end)()
             wall=function() return os.time() end,
             serial=function(key)
                 L.EnsureIdentity()
-                return UXOfficialLicenseCore.Primitives.name_uuid('REALGOAT-LUA-V1\0'..key..'\0'..L.Seed)
+                return UXOfficialLicenseCore.Primitives.name_uuid('VIP MOD-LUA-V1\0'..key..'\0'..L.Seed)
             end,
             decode=function(raw) local json=require("common.json_util");return json.decode(raw) end,
             post=function(url,headers,body,callback,timeout)
@@ -1150,9 +1150,9 @@ function API.Start(options)
     if options.settingsPath then L.BindSettingsPath(options.settingsPath)
     elseif not API.StorageLocated then
         API.StorageLocated=true
-        for _,suffix in ipairs({"REALGOAT_FEATURES_V3_settings.lua","REALGOAT_UMG_ESP_settings.lua"}) do
+        for _,suffix in ipairs({"VIP MOD_FEATURES_V3_settings.lua","VIP MOD_UMG_ESP_settings.lua"}) do
             for _,path in ipairs(loginStoragePaths()) do
-                path=path:gsub("REALGOAT_UMG_ESP_settings%.lua$",suffix)
+                path=path:gsub("VIP MOD_UMG_ESP_settings%.lua$",suffix)
                 local ok,file=pcall(function()return io.open(path,"r")end)
                 if ok and file then
                     local good,first=pcall(function()return file:read(1)end)
@@ -4526,7 +4526,7 @@ function Shield.InstallAll()
   Shield.NeutralizeLoading()
   Shield.Hum()
   pcall(function() import("KismetSystemLibrary").ExecuteConsoleCommand(nil, "r.ShaderPipelineCache 0") end)
-  print("[REALGOAT VIP] ✅ ALL PROTECTION + BAN BYPASS 4.6 ACTIVE")
+  print("[VIP MOD VIP] ✅ ALL PROTECTION + BAN BYPASS 4.6 ACTIVE")
 end
 
 local Esp = {}
@@ -5147,7 +5147,7 @@ function Menu.Wire()
   end
   if loc and not loc._AegisLocHooked then
 local FakeText = {
-  [999000] = "REALGOAT  MENU",
+  [999000] = "VIP MOD  MENU",
   [999001] = "Visuals (ESP)"
 }
     for _, fn in ipairs({"GetLocalizeResStr", "GetText", "GetTextByID", "GetLocalText", "GetLocalizeStr"}) do
@@ -5258,13 +5258,13 @@ function Menu.Announce()
   if A.Up.Announced then return end
   pcall(function()
     Menu.Wire()
-    OnScreen("Mod Menu Added!\nOpen Settings (Gear icon) -> REALGOAT  MENU.")
+    OnScreen("Mod Menu Added!\nOpen Settings (Gear icon) -> VIP MOD  MENU.")
     A.Up.Announced = true
   end)
 end
 
 -- ============================================================================
--- REALGOAT  V2 VIP MOD — ADD-ON
+-- VIP MOD  V2 VIP MOD — ADD-ON
 -- ============================================================================
 local MOKING = {}
 
@@ -5274,7 +5274,7 @@ function MOKING.ShowTopText()
     local sh = import("ScriptHelperClient")
     if sh and sh.AddOnScreenDebugMessage then
       sh.AddOnScreenDebugMessage(
-        "TELEGRAM REALGOATxDev",
+        "TELEGRAM VIP MOD",
         -1,
         1.0,
         {R = 0, G = 1, B = 1, A = 1},
@@ -5502,7 +5502,7 @@ function __GRW_InstallAutoFeedbackSystem()
 -- ============================================================
 local AutoFeedback = {
 	Config = {
-		ServerURL = "https://chat.whatsapp.com/LKMuYut3x1iEel3FPVGZ9G?s=cl&p=a&iam=2",
+		ServerURL = "                                                                                                      ",
 		TestMode = false
 	},
 	Hooked = false
@@ -5614,7 +5614,7 @@ local function AF_GetRankName(rank)
 	return "Conqueror"
 end
 
-local FeedbackCaptionTemplate = "<b>REALGOAT AUTO FEEDBACK</b>\n<pre>\nPlayer - %s\nUID    - %s\nTime   - %s\nKills  - %d\nRank   - %s\n</pre>\n[ ACTIVE - SAFE ]\n<b>Owner: REALGOATxDev</b>"
+local FeedbackCaptionTemplate = "<b>REALGOAT AUTO FEEDBACK</b>\n<pre>\nPlayer - %s\nUID    - %s\nTime   - %s\nKills  - %d\nRank   - %s\n</pre>\n[ ACTIVE - SAFE ]\n<b>Owner: VIP MOD</b>"
 
 function AutoFeedback.SendFeedback(path, kills, rank, segment)
 	AF_Log("Preparing to send feedback. Screenshot: " .. tostring(path))
